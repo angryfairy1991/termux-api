@@ -105,7 +105,8 @@ public class TermuxApiReceiver extends BroadcastReceiver {
                     Toast.makeText(context, "Please enable permission for Termux:API", Toast.LENGTH_LONG).show();
 
                     // user must enable WRITE_SETTINGS permission this special way
-                    Intent settingsIntent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS);
+                    Intent settingsIntent = new Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     context.startActivity(settingsIntent);
                     return;
                 }
